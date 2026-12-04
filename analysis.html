@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>‘죽집’ 검색은 왜 빗나갔을까? · 신촌 한 끼</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.68 system-ui,"Malgun Gothic",sans-serif;background:#f4f5ef;color:#20382f;word-break:keep-all;overflow-wrap:anywhere}main,header>div{max-width:1040px;margin:auto;padding:0 24px}header{background:#153c33;color:white;padding:32px 0 38px}header small{color:#c6e4bd}h1{font-size:clamp(31px,5vw,54px);line-height:1.18;margin:16px 0;letter-spacing:-.06em}header p{max-width:780px;color:#ecf3df}nav{display:flex;gap:20px;flex-wrap:wrap;padding:18px 0}a{color:#235d4a}section{background:white;border:1px solid #d4dfd5;border-radius:15px;padding:clamp(18px,3vw,32px);margin:0 0 16px}h2{font-size:clamp(21px,3vw,30px);letter-spacing:-.04em;margin:0 0 12px}h3{font-size:17px;margin:0 0 6px}p{margin:8px 0 14px}.grid,.flow{display:grid;gap:12px}.grid{grid-template-columns:1fr 1fr}.flow{grid-template-columns:repeat(3,1fr)}.tile,.step{padding:16px;border-radius:8px;background:#f0f5ee}.step b{display:block;margin-bottom:6px;color:#386449}.step:last-child{background:#fff3e5}.meta,small{font-size:14px;color:#50675d}.controls{display:flex;gap:8px;flex-wrap:wrap}button{font:inherit;background:#fff;border:1px solid #78968a;border-radius:8px;padding:7px 13px;color:#184d38;cursor:pointer}button[aria-pressed=true]{background:#214e3f;color:white}button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #cc772c;outline-offset:3px}.readout{background:#eaf2e5;padding:15px 20px;border-left:4px solid #407b52;margin:12px 0}.readout strong{font-size:23px}summary{cursor:pointer;padding:5px 0}summary::marker{color:#558463}.row{display:inline-grid;width:calc(100% - 26px);grid-template-columns:minmax(120px,210px) 1fr 44px;align-items:center;gap:12px}.track{height:12px;background:#edf2ed;border-radius:3px;overflow:hidden}.bar{display:block;height:100%;background:#51866a}.count{text-align:right;font-variant-numeric:tabular-nums}blockquote{margin:6px 0 8px 16px;padding:6px 12px;border-left:2px solid #c3d3c2;color:#385447}table{border-collapse:collapse;width:100%;margin:15px 0}th,td{text-align:left;border-bottom:1px solid #dce4dc;padding:10px 6px}th{color:#386449}footer{padding:0 0 30px;color:#4e6559} @media(max-width:650px){.grid,.flow{grid-template-columns:1fr}.row{grid-template-columns:minmax(85px,1.3fr) 1fr 34px;gap:5px}main,header>div{padding:0 13px}td,th{padding:8px 3px}}
+</style>
+<header><div><small>신촌 한 끼 · 검색 품질 분석 · 2026.12.04</small>
+<h1>‘죽집’ 검색은 왜 빗나갔을까?</h1>
+<p>“속부담이 없는 죽집”을 물었는데 교토우마이가 1위에 올랐다. 같은 화면의 AI는 죽을 먹었다는 근거가 없다고 답했다. 추천과 설명이 갈라진 지점을 리뷰와 검색 코드에서 추적했다.</p></div></header>
+<main><nav aria-label="분석 목차"><a href="#cause">선정 과정</a><a href="#experiment">순위 실험</a><a href="#evidence">리뷰 39건</a><a href="#after">수정 결과</a></nav>
+<section id="cause"><h2>1위는 리뷰 분석 전에 결정됐다</h2>
+<div class="flow"><div class="step"><b>질문을 검색어로 분해</b>한글을 두 글자씩 잘라 ‘속부’, ‘부담’, ‘담이’, ‘없는’, ‘죽집’을 얻었다. 실제 리뷰에 쓰인 ‘야채죽’과 ‘죽집’은 같은 검색어로 인식되지 않았다.</div>
+<div class="step"><b>리뷰를 찾아 식당 선정</b>원문과 AI 확장어 중 하나라도 맞으면 검색 후보가 됐다. 이 질문에서는 각 식당의 관련 리뷰 상위 3건 점수 합이 순위를 결정했다. 죽을 제공하는지는 필수 조건에 없었다.</div>
+<div class="step"><b>선정된 식당을 AI로 분석</b>교토우마이 리뷰 표본 24건을 읽고 요청과 맞지 않는다고 설명했지만, 이미 정해진 1위를 취소하는 단계가 없었다.</div></div>
+<p class="meta">사용자 화면에서 확인한 수치 · 교토우마이 전체 리뷰 270건, 본문 264건, 사진 리뷰 161건. 이 수치는 분석할 자료의 양이며 죽 메뉴가 있다는 근거로 쓰이지 않는다.</p></section>
+<section id="experiment"><h2>같은 질문에서 확장어만 바꾸면</h2><p>현재 DB를 고정하고 죽 메뉴 검증을 적용하기 전의 검색 경로를 재현했다. 아래 세 조건은 직접 지정한 실험 입력이다.</p>
+<div class="controls" aria-label="재현 조건"><button aria-pressed="true" data-i="0">원문만</button><button aria-pressed="false" data-i="1">부드러움·담백함</button><button aria-pressed="false" data-i="2">자극·차분함</button></div>
+<div class="readout" aria-live="polite"><small id="terms">추가 검색어 없음</small><br><strong id="winner">우동가조쿠 신촌점</strong> · 재현 1위</div>
+<p>‘부담, 부드러운, 담백한’을 추가했을 때는 순대실록이 우동가조쿠를 앞섰다. ‘차분한’처럼 식사 공간에도 쓰이는 단어는 음식 조건과 무관한 리뷰까지 후보로 들일 수 있다. 여러 식당을 보여주던 화면을 한 곳으로 줄인 변화는 이런 1위 교체를 더 눈에 띄게 했다.</p>
+<p class="meta">당시 사용한 확장어와 후보별 점수 기록은 없다. 이 실험은 순위가 움직이는 메커니즘을 확인한 것이며, 스크린샷 속 교토우마이가 어떤 단어로 선택됐는지는 확정할 수 없다.</p></section>
+<section id="evidence"><h2>‘죽’이 들어간 리뷰 39건, 무엇을 뜻했나</h2>
+<p>본문 5,346건에서 문자 ‘죽’을 포함한 리뷰를 세면 8곳이 나온다. 식당명을 누르면 해당 리뷰에서 ‘죽’ 앞뒤의 문맥을 볼 수 있다. 막대의 단위는 리뷰 건수이며 가장 긴 막대는 19건이다.</p>
+<details><summary><span class="row"><span>죽해수산</span><span class="track"><span class="bar" style="width:100.00%"></span></span><span class="count">19건</span></span></summary><blockquote><small>R2701</small> · 대로 먹고 싶다면 여기로 가보세요! 죽해정식을 먹었는데, 자잘한 반찬 없이 가리비찜, 참치회, 랍스</blockquote><blockquote><small>R2707</small> · 죽해정식 2인분 시켜서 맛있게 먹었어요.
+대게 수율 좋고, 맛있</blockquote><blockquote><small>R2708</small> · 고 고소해요. 살도 꽉 차있고요!
+
+죽해정식에 포함된 참치회도 투뿔한우처럼 촘촘한 비주얼~ 입에서</blockquote><blockquote><small>R2710</small> · 대게 생각날땐 여기저기 안찾아보고 죽해수산으로 가면 될거 같습니다.</blockquote><blockquote><small>R2715</small> · 신촌 죽해수산에서 죽해정식 코스로 제대로 바다 한상 즐기고 왔어요.</blockquote><blockquote><small>R2720</small> · 진짜 오래전부터 가보고 싶었던 죽해수산.
+최상급 대게에 혼마구로 1번 도로, 랍스터사시미, 신</blockquote><blockquote><small>R2742</small> · 다 그런데 노량진은 가기싫다
+그러면 죽해수산가세요. 가성비 좋고 사장님 친절해요.
+또 갈거예요.</blockquote><blockquote><small>R2746</small> · 착착 나오는데 완벽 그잡채,,⭐️ 죽해정식 2인으로 먹었고 처음에 나오는 참치회 랍스터 회도 기깔</blockquote><blockquote><small>R2749</small> · 배고파서 김치 안들어간 김치국물에 반죽한 김치전을 먹었는데 리필되냐했더니 그건 판매메뉴라며 리필 안</blockquote><blockquote><small>R2754</small> · 있게 잘먹었습니다 ~~또 올게요!!
+죽해수산 👍</blockquote><blockquote><small>R2761</small> · 오랜만에 찾은 신촌 죽해수산 남편과둘이 아들이 어버이날 준 용돈으로 푸짐사고 신선한</blockquote><blockquote><small>R2767</small> · 벼르다가 방문해본 죽해수산 잘갔네요~
+동행한 지인도 만족해서 즐거운 저녁시간이었어</blockquote><blockquote><small>R2768</small> · 식때 방문한 적이 있어서 같은 메뉴(죽해정식)로 주문 했구요. 가리비찜/김치전/새우튀김/참치회/스몰</blockquote><blockquote><small>R2781</small> · 쏙드는 곳 못찾다가 엄마랑 방문한 죽해수산! 죽해코스 골고루 신선한 음식들이 나오고 대게도 맛있고</blockquote><blockquote><small>R2783</small> · 죽해정식은 한사람 85000원...</blockquote><blockquote><small>R2787</small> · 은 대게 친절하신 사장님
+쭉 대게는 죽해수산에서 먹는 걸루,,</blockquote><blockquote><small>R2810</small> · 음식에 진심이셨습니다👍대게는 무조건 죽해수산입니당!!</blockquote><blockquote><small>R2832</small> · 죽해수산 연세로5길</blockquote><blockquote><small>R2837</small> · 대게 너무 먹고 싶어서 죽해주산 방문했는데 너무 만족스럽습니다!
+예약 시간 보다 좀 늦</blockquote></details>
+<details><summary><span class="row"><span>부탄츄 신촌점</span><span class="track"><span class="bar" style="width:26.32%"></span></span><span class="count">5건</span></span></summary><blockquote><small>R218</small> · 씀. 모자를 썻다지만 머리카락 막 삐죽ㅃ죽 다 튀어나오게끔 씀..
+3. 제가 잘못본건지 요리도구들에</blockquote><blockquote><small>R279</small> · 물로 했더니 국물도 거의 없이 무슨 죽처럼 나와서… 계란도 다 타져서 주고 진짜 다시는 안갈거 같아</blockquote><blockquote><small>R406</small> · 숙주가 얼었던것같음.
+국물과 엉켜 죽이됨. 걸쭉한 육수 좋아할사람은 좋아할듯.
+제 입맛에는 불호.</blockquote><blockquote><small>R430</small> · , 다만 국물스타일이 매우 진하고 걸죽해요. 도가니탕같은 스타일이라 깔끔한 라멘맛을 선호하시는 분들</blockquote><blockquote><small>R884</small> · 진하고 걸죽한 국물!!
+짠맛이 좀 쎄고 면의 종류에 따라 일본식라멘, 비</blockquote></details>
+<details><summary><span class="row"><span>명동칼국수샤브샤브 신촌점</span><span class="track"><span class="bar" style="width:26.32%"></span></span><span class="count">5건</span></span></summary><blockquote><small>R3271</small> · 히 샤브샤브 맛나게 먹고 면사리 야채죽 주문해야하나 고민했는데 기본적으로 나와 알차게 먹고 왔답니다</blockquote><blockquote><small>R3276</small> · 도 엄청 많이 나오구요!! 칼국수랑 죽까지 최고에용 진짜 찐맛집임</blockquote><blockquote><small>R3277</small> · 국물이 정말 최고인데 칼국수 사리와 죽까지 먹을 수 있어서 가성비도 최고입니다😍 가게도 넓어서 데이</blockquote><blockquote><small>R3307</small> · 작은거 아니야했는데~ 국수도 남기구 죽도 남기고 친절하게 해주셔서 감사합니다^^ 김치도 다 담그시고</blockquote><blockquote><small>R3328</small> · 요. 샤브샤브도 맛있었고 마지막 야채죽을 아기가 맛있어해서 더 좋았네요!</blockquote></details>
+<details><summary><span class="row"><span>순대실록 신촌점</span><span class="track"><span class="bar" style="width:15.79%"></span></span><span class="count">3건</span></span></summary><blockquote><small>R1207</small> · 요 첫숟가락 떠서 먹자마자 와 국물 죽인다 딱 이느낌입니다 순대랑 고기들도 실하고 맛있어요 다른 국</blockquote><blockquote><small>R1540</small> · 탱글탱글하이 죽이네요.</blockquote><blockquote><small>R1824</small> · 니다 혼밥하기 좋네요
+간도 심심한게 죽여요
+남자직원준 너무 친절해서 좋어용 ㅋ</blockquote></details>
+<details><summary><span class="row"><span>우동가조쿠 신촌점</span><span class="track"><span class="bar" style="width:15.79%"></span></span><span class="count">3건</span></span></summary><blockquote><small>R4549</small> · 가 우연히 찾은 우동가조쿠!
+매일 반죽해서 사용하는 생면이라고 하시던데…!
+짱이에요오
+오랜만에 우동</blockquote><blockquote><small>R5318</small> · 고의 신촌맛집이에요!! 매일 직접 반죽으로 면을 뽑아서 너무 탱글탱글하고, 육수도 맛있어요ㅎㅎ</blockquote><blockquote><small>R5422</small> · 식감이 너무 좋았어요! 매일 아침 반죽해서 24시간 숙성한 면이라고 하던데 확실히 다르더라구요!!</blockquote></details>
+<details><summary><span class="row"><span>가례원</span><span class="track"><span class="bar" style="width:10.53%"></span></span><span class="count">2건</span></span></summary><blockquote><small>R4058</small> · 떡 같은거 먹을바엔 이 떡 한개먹고 죽겠습니다.</blockquote><blockquote><small>R4299</small> · 찹쌀떡 반죽안에 이물질이 나왔어요</blockquote></details>
+<details><summary><span class="row"><span>기꾸스시</span><span class="track"><span class="bar" style="width:5.26%"></span></span><span class="count">1건</span></span></summary><blockquote><small>R2399</small> · 더워서 죽는줄</blockquote></details>
+<details><summary><span class="row"><span>교토우마이</span><span class="track"><span class="bar" style="width:5.26%"></span></span><span class="count">1건</span></span></summary><blockquote><small>R3587</small> · 맛있었어요 일본식 전이라 그런지 반죽이 찰지고 속재료도 듬뿍이라 좋았어요 다음에는 다른 메뉴도 시</blockquote></details>
+<div class="grid" style="margin-top:15px"><div class="tile"><h3>이름·조리법에서 나온 ‘죽’</h3>죽해수산에서는 상호와 ‘죽해정식’이 반복된다. 교토우마이 리뷰의 ‘반죽’은 조리법에 해당한다. 글자가 같다는 이유만으로 죽을 파는 곳으로 분류하면 두 사례 모두 잘못 읽게 된다.</div>
+<div class="tile"><h3>실제 음식으로 확인한 ‘야채죽’</h3>명동칼국수샤브샤브 신촌점은 메뉴 파일에 ‘야채죽’이 있고 리뷰 R3271·R3328에도 등장한다. 한 리뷰는 샤브샤브 뒤 마지막에 먹었다고 썼다. 죽 단독 주문이나 속이 편했다는 경험까지 확인되지는 않는다.</div></div></section>
+<section id="after"><h2>요청이 구체적일수록 필요한 근거도 달라진다</h2>
+<table><thead><tr><th>검색 요청</th><th>확인할 근거</th><th>수정 후 결과</th></tr></thead><tbody>
+<tr><td>야채죽</td><td>리뷰에 해당 메뉴가 등장</td><td>명동칼국수샤브샤브 신촌점</td></tr>
+<tr><td>속부담이 없는 죽</td><td>죽과 순한 맛·속 편함을 함께 언급</td><td>추천 보류</td></tr>
+<tr><td>속부담이 없는 죽집</td><td>위 조건과 죽 전문점 근거</td><td>추천 보류</td></tr></tbody></table>
+<p>수정된 검색은 죽 요청에서 관련 리뷰를 먼저 걸러낸다. “야채죽을 먹었다”는 근거로 메뉴 질문에는 답할 수 있지만, 같은 근거를 식후 경험이나 전문점 여부에까지 확대하지 않는다. 현재 표현 규칙으로 근거를 찾지 못하면 1위 카드도 생성하지 않는다.</p>
+<p class="meta">적용 범위는 이번에 검증한 죽 관련 요청이다. 표현 규칙은 비유나 부정을 잘못 읽거나 새로운 표현을 놓칠 수 있다. 추천 보류는 현재 수집 자료와 규칙의 판단이며 실제 매장의 전체 메뉴를 단정하지 않는다.</p></section>
+<footer>자료 · 사용자 제공 실행 화면 2장, 네이버 리뷰·메뉴 CSV, 검색 및 화면 생성 코드. 수치는 분석 시점의 로컬 데이터 기준.</footer></main>
+<script>
+const trials=[["추가 검색어 없음","우동가조쿠 신촌점"],["추가 검색어 · 부담, 부드러운, 담백한","순대실록 신촌점"],["추가 검색어 · 부담, 자극적이지 않은, 차분한","우동가조쿠 신촌점"]];
+for(const button of document.querySelectorAll("[data-i]"))button.onclick=()=>{
+  const [terms,winner]=trials[Number(button.dataset.i)];
+  document.getElementById("terms").textContent=terms;document.getElementById("winner").textContent=winner;
+  for(const item of document.querySelectorAll("[data-i]"))item.setAttribute("aria-pressed",String(item===button));
+};
+</script></html>

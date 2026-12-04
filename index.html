@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>신촌 한 끼 | 리뷰 기반 맛집 검색</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: #f2f5f1; color: #142b22; font: 16px/1.6 system-ui, sans-serif }
+    .wrap { width: min(1190px, 92%); margin: auto }
+    header { background: #183c30; color: #fff; padding: 33px 0 39px }
+    .brand { font-weight: 750; color: #bce989 }
+    h1 { font-size: clamp(2rem, 5vw, 3.6rem); line-height: 1.14; margin: 20px 0 15px; letter-spacing: -.05em }
+    h2 { margin: 0 0 12px; font-size: 1.35rem; line-height: 1.35; overflow-wrap: anywhere }
+    h3 { font-size: 1rem; margin: 22px 0 8px }
+    p { margin: 9px 0 }
+    form { margin-top: 22px }
+    .search { display: flex; gap: 8px; max-width: 760px }
+    input, button { font: inherit; border-radius: 9px }
+    input { flex: 1; min-width: 0; padding: 12px 14px; border: 1px solid #b4c2b9 }
+    button { cursor: pointer; border: 1px solid transparent; padding: 9px 16px; font-weight: 650 }
+    .search button { background: #bce989; color: #142b22 }
+    button:hover { filter: brightness(.9) }
+    input:focus-visible, button:focus-visible { outline: 3px solid #e29f49; outline-offset: 2px }
+    .examples { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 13px }
+    .examples button { background: transparent; color: white; border-color: #79968a; font-size: .875rem; padding: 5px 11px }
+    main { padding: 26px 0 45px }
+    .summary, .card { background: white; border: 1px solid #d8e4db; border-radius: 14px; padding: 21px }
+    .summary { border-left: 5px solid #52834b; margin-bottom: 16px }
+    .summary p { white-space: pre-line }
+    .card { padding: clamp(16px, 4vw, 34px) }
+    .card h2 { font-size: clamp(1.6rem, 4vw, 2.25rem) }
+    .rank { font-weight: 700; color: #386543; margin-bottom: 3px }
+    .insights, .evidence { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px }
+    .insights section { background: #f2f6f1; border-radius: 9px; padding: 12px 15px }
+    .insights h3 { margin: 0; color: #245638 }
+    .sentiment { display: flex; gap: 2px; height: .75rem; border-radius: 4px; overflow: hidden; margin: 12px 0 4px }
+    .sentiment .positive { background: #367449 }
+    .sentiment .mixed { background: #b5782b }
+    .sentiment .negative { background: #a54851 }
+    .legend { color: #46574f; font-size: .85rem; font-variant-numeric: tabular-nums }
+    .refs a { color: #245638; font-size: .88rem }
+    details { margin-top: 24px }
+    summary { font-weight: 700; cursor: pointer }
+    blockquote:target { outline: 2px solid #52834b; scroll-margin-top: 12px }
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; padding: 9px; background: #eff6ec; border-radius: 8px; text-align: center }
+    .metrics span { display: block; font-size: .82rem }
+    .metrics strong { font-size: 1.25rem }
+    ul { list-style: none; padding: 0; margin: 0 }
+    .topics li { display: grid; grid-template-columns: 6.3em minmax(0, 1fr) max-content; gap: 9px; align-items: center; font-size: .9rem }
+    .topics li span:last-child { text-align: right }
+    progress { width: 100%; accent-color: #447b46; height: .8rem }
+    .menu li { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px solid #edf0ed; font-size: .9rem; padding: 5px 0 }
+    .menu strong { white-space: nowrap }
+    blockquote { margin: 8px 0 0; background: #f6f8f6; border-radius: 7px; padding: 9px 11px; overflow-wrap: anywhere }
+    blockquote p { margin: 5px 0; font-size: .9rem }
+    small, .note { color: #46574f; font-size: .85rem }
+    @media (max-width: 640px) { .insights, .evidence { grid-template-columns: 1fr } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="brand">신촌 한 끼</div>
+      <h1>리뷰에서 찾는 신촌 맛집</h1>
+      <p>$coverage</p>
+      <form action="/" method="get" role="search">
+        <div class="search">
+          <input aria-label="원하는 메뉴나 식사 조건" name="q" maxlength="200" value="$query" placeholder="예: 혼밥하기 좋은 라멘집">
+          <button type="submit">검색</button>
+        </div>
+        <div class="examples">$examples</div>
+        <output id="loading" aria-live="polite"></output>
+      </form>
+    </div>
+  </header>
+  <main class="wrap">$content</main>
+  <script>
+    document.querySelector("form").addEventListener("submit", () => {
+      document.getElementById("loading").textContent = "관련 리뷰를 찾고 분석 중입니다…";
+    });
+  </script>
+</body>
+</html>
